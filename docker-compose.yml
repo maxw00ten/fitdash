@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fitness
+      POSTGRES_PASSWORD: fitness
+      POSTGRES_DB: fitness
+    volumes:
+      - fitness-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitness"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  fitness:
+    build:
+      context: .
+    ports:
+      - "3003:3000"
+      - "3002:3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://fitness:fitness@postgres:5432/fitness
+      MCP_HTTP_PORT: 3002
+      GARMIN_DB_PATH: /garmin-data/DBs
+    volumes:
+      - ${HOME}/HealthData:/garmin-data
+      - ${HOME}/HealthData:/root/HealthData
+      - ${HOME}/.GarminDb:/root/.GarminDb
+    restart: unless-stopped
+
+volumes:
+  fitness-db:

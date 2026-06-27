@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+mcp-server/node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# MCP compiled output
+mcp-server/dist/
+
+# Environment — copy .env.local.example and fill in
+.env.local
+.env*.local
+
+# Prisma generated client (regenerated on build)
+node_modules/.prisma/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+garmindb.log
+
+# Large binary/archive files
+*.zip
+GarminDB-master.zip
+
+# Editor
+.vscode/
+.idea/
+
+# Planning docs
+03-fitness.md

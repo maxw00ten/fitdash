@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Modality {
+  strength
+  cardio
+}
+
+enum Unit {
+  lb
+  kg
+  min
+  km
+}
+
+enum GoalStatus {
+  active
+  completed
+  abandoned
+}
+
+model UserProfile {
+  id             String   @id @default(cuid())
+  displayName    String   @default("")
+  heightIn       Float?
+  weightLb       Float?
+  vo2Max         Float?
+  restingHr      Int?
+  trainingGoals  String   @default("[]")
+  preferredSplit String?
+  daysPerWeek    Int      @default(4)
+  updatedAt      DateTime @updatedAt
+}
+
+model Exercise {
+  id           String        @id @default(cuid())
+  name         String        @unique
+  modality     Modality
+  muscleGroup  String?
+  unit         Unit
+  strengthSets StrengthSet[]
+  cardioSets   CardioSet[]
+  createdAt    DateTime      @default(now())
+}
+
+model Workout {
+  id                String        @id @default(cuid())
+  date              DateTime      @db.Date
+  notes             String?
+  perceivedExertion Float?
+  strengthSets      StrengthSet[]
+  cardioSets        CardioSet[]
+  garminId          String?       @unique
+  avgHr             Int?
+  calories          Int?
+  garminSport       String?
+  createdAt         DateTime      @default(now())
+}
+
+model StrengthSet {
+  id         String   @id @default(cuid())
+  workout    Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  workoutId  String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+  exerciseId String
+  setIndex   Int
+  weightLb   Float
+  reps       Int
+  rpe        Float?
+  notes      String?
+  createdAt  DateTime @default(now())
+}
+
+model CardioSet {
+  id          String   @id @default(cuid())
+  workout     Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  workoutId   String
+  exercise    Exercise @relation(fields: [exerciseId], references: [id])
+  exerciseId  String
+  setIndex    Int
+  distanceKm  Float?
+  durationMin Float
+  avgHr       Int?
+  createdAt   DateTime @default(now())
+}
+
+model Run {
+  id             String   @id @default(cuid())
+  date           DateTime @db.Date
+  distance       Float
+  distanceUnit   String   @default("km")
+  durationMin    Float
+  avgPace        Float?   // min/unit from Garmin; null means compute from durationMin/distance
+  avgHr          Int?
+  elevationM     Float?
+  notes          String?
+  garminId       String?  @unique
+  calories       Int?
+  vo2MaxEstimate Float?
+  steps          Int?
+  avgCadence     Int?
+  trainingEffect Float?
+  createdAt      DateTime @default(now())
+}
+
+model SportSession {
+  id          String   @id @default(cuid())
+  date        DateTime @db.Date
+  sport       String
+  durationMin Int
+  intensity   Int?
+  notes       String?
+  score       String?
+  garminId    String?  @unique
+  avgHr       Int?
+  calories    Int?
+  createdAt   DateTime @default(now())
+}
+
+model Sleep {
+  id       String   @id @default(cuid())
+  date     DateTime @db.Date @unique
+  totalMin Int?
+  deepMin  Int?
+  lightMin Int?
+  remMin   Int?
+  awakeMin Int?
+}
+
+model DailyStat {
+  id              String   @id @default(cuid())
+  date            DateTime @db.Date @unique
+  steps           Int?
+  stepsGoal       Int?
+  floorsClimbed   Float?
+  restingHr       Float?
+  stressAvg       Float?
+  intensityMinMod Int?
+  intensityMinVig Int?
+  weight          Float?
+  weightUnit      String?
+}
+
+model Goal {
+  id           String     @id @default(cuid())
+  description  String
+  targetMetric String?
+  targetValue  Float?
+  targetDate   DateTime?  @db.Date
+  status       GoalStatus @default(active)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Bodyweight {
+  id       String   @id @default(cuid())
+  date     DateTime @db.Date @unique
+  weightLb Float
+}

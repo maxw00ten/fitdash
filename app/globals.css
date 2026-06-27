@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* ===== Workout Tracker — Editorial × Linear ===== */
+:root {
+  --bg:          oklch(0.155 0.006 70);
+  --bg-elev:     oklch(0.195 0.006 70);
+  --bg-elev-2:   oklch(0.225 0.006 70);
+  --bg-inset:    oklch(0.135 0.006 70);
+  --line:        oklch(0.28 0.006 70);
+  --line-soft:   oklch(0.235 0.006 70);
+  --line-strong: oklch(0.35 0.006 70);
+  --ink:         oklch(0.97 0.008 80);
+  --ink-2:       oklch(0.84 0.008 80);
+  --ink-3:       oklch(0.66 0.008 80);
+  --ink-4:       oklch(0.50 0.008 80);
+  --ink-5:       oklch(0.38 0.008 80);
+
+  /* Blue accent for fitness */
+  --accent:      oklch(0.72 0.20 240);
+  --accent-ink:  oklch(0.97 0.02 240);
+
+  /* Workout type colors */
+  --lift:        oklch(0.76 0.18 145);   /* green — lifting */
+  --lift-dim:    oklch(0.22 0.05 145);
+  --run:         oklch(0.78 0.16 55);    /* orange — running */
+  --run-dim:     oklch(0.22 0.05 55);
+  --sport:       oklch(0.72 0.18 290);   /* purple — sports */
+  --sport-dim:   oklch(0.22 0.05 290);
+
+  --pos:         oklch(0.76 0.16 145);
+  --neg:         oklch(0.74 0.16 25);
+  --warn:        oklch(0.82 0.14 75);
+  --serif:       var(--font-geist-sans), system-ui, sans-serif;
+  --sans:        var(--font-geist-sans), system-ui, sans-serif;
+  --mono:        var(--font-geist-mono), ui-monospace, monospace;
+  --row-y:  14px;
+  --pad:    20px;
+  --radius: 14px;
+}
+
+html, body { height: 100%; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+button  { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+::selection { background: color-mix(in oklch, var(--accent) 35%, transparent); color: var(--ink); }
+
+/* ===== Shell ===== */
+.fit-app  { display: grid; grid-template-columns: 220px 1fr; min-height: 100%; }
+.fit-main { min-width: 0; padding: 36px 48px 80px; }
+
+/* ===== Sidebar ===== */
+.fit-side {
+  border-right: 1px solid var(--line-soft);
+  padding: 24px 18px;
+  display: flex; flex-direction: column; gap: 28px;
+  position: sticky; top: 0; height: 100vh;
+  overflow-y: auto;
+}
+.fit-side .brand { display: flex; align-items: baseline; gap: 6px; padding: 0 8px; }
+.fit-side .brand .mark { font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+.fit-side .brand .dot  { width: 6px; height: 6px; border-radius: 99px; background: var(--accent); transform: translateY(-4px); }
+.fit-group-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); padding: 0 10px; margin-bottom: 8px; }
+.fit-side-nav { display: flex; flex-direction: column; gap: 2px; }
+.fit-side-nav a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 10px; border-radius: 8px;
+  color: var(--ink-3); text-decoration: none; font-size: 13.5px;
+  position: relative; cursor: pointer;
+}
+.fit-side-nav a:hover { color: var(--ink); background: var(--bg-elev); }
+.fit-side-nav a.active { color: var(--ink); }
+.fit-side-nav a.active::before {
+  content: ""; position: absolute; left: -18px; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 16px; background: var(--accent);
+}
+.fit-side-nav a .nav-kbd {
+  margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--ink-5);
+  border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 5px;
+}
+.fit-foot {
+  margin-top: auto; padding: 12px;
+  border: 1px solid var(--line-soft); border-radius: 10px;
+  font-size: 12px; color: var(--ink-3);
+  display: flex; align-items: center; gap: 10px;
+}
+.fit-foot .avatar {
+  width: 28px; height: 28px; border-radius: 99px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklch, var(--accent) 40%, var(--bg-elev-2)));
+  color: var(--accent-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 11px; flex-shrink: 0;
+}
+
+/* ===== Topbar ===== */
+.fit-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 20px; }
+.fit-crumbs { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); display: flex; align-items: center; gap: 8px; }
+
+/* ===== Typography ===== */
+.tab-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.eyebrow { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+.muted   { color: var(--ink-3); }
+.dim     { color: var(--ink-4); }
+.pos     { color: var(--pos); }
+.neg     { color: var(--neg); }
+.acc     { color: var(--accent); }
+
+/* ===== Buttons ===== */
+.fit-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 12.5px; color: var(--ink-2);
+  transition: 120ms ease; white-space: nowrap; cursor: pointer;
+}
+.fit-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--bg-elev); }
+.fit-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; font-size: 13px; }
+.fit-btn.primary:hover { filter: brightness(1.08); }
+.fit-btn.ghost { border-color: transparent; color: var(--ink-3); }
+.fit-btn.ghost:hover { background: var(--bg-elev); color: var(--ink); }
+.fit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Cards ===== */
+.fit-card { background: var(--bg-elev); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: var(--pad); position: relative; }
+.fit-card-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.fit-card-h .title { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); display: flex; align-items: center; gap: 8px; }
+.fit-card-h .title .num { font-family: var(--mono); color: var(--ink-5); letter-spacing: 0; }
+
+/* ===== Stat cards ===== */
+.fit-stat { background: var(--bg-elev); border: 1px solid var(--line-soft); border-radius: 12px; padding: 18px; }
+.fit-stat .lbl { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 8px; }
+.fit-stat .val { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.fit-stat .sub { font-size: 11.5px; color: var(--ink-4); margin-top: 6px; font-family: var(--mono); }
+.fit-stat .delta { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-family: var(--mono); margin-top: 6px; }
+.fit-stat .delta.up   { color: var(--pos); }
+.fit-stat .delta.down { color: var(--neg); }
+
+/* ===== Workout type badges ===== */
+.fit-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 500;
+  white-space: nowrap;
+}
+.fit-badge.lift   { background: var(--lift-dim); color: var(--lift); }
+.fit-badge.run    { background: var(--run-dim);  color: var(--run); }
+.fit-badge.sport  { background: var(--sport-dim);color: var(--sport); }
+
+/* ===== Week grid ===== */
+.fit-week-nav { display: flex; align-items: center; gap: 12px; }
+.fit-week-nav .wk-label { font-size: 13.5px; color: var(--ink-2); min-width: 180px; text-align: center; }
+.fit-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 24px; }
+.fit-day-card {
+  background: var(--bg-elev); border: 1px solid var(--line-soft); border-radius: 10px;
+  padding: 12px 10px; min-height: 90px; cursor: pointer; transition: 120ms ease;
+}
+.fit-day-card:hover { border-color: var(--line-strong); }
+.fit-day-card.today { border-color: var(--accent); }
+.fit-day-card.has-activity { background: var(--bg-elev-2); }
+.fit-day-card .day-name { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-5); margin-bottom: 2px; }
+.fit-day-card .day-num  { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.fit-day-card.today .day-num { color: var(--accent); }
+.fit-day-card .day-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.fit-dot { width: 6px; height: 6px; border-radius: 99px; }
+.fit-dot.lift  { background: var(--lift); }
+.fit-dot.run   { background: var(--run); }
+.fit-dot.sport { background: var(--sport); }
+
+/* ===== List / rows ===== */
+.fit-list { display: flex; flex-direction: column; }
+.fit-row { display: grid; grid-template-columns: 1fr auto; padding: var(--row-y) 0; border-bottom: 1px solid var(--line-soft); gap: 12px; align-items: center; }
+.fit-row:last-child { border-bottom: 0; }
+.fit-row .lead { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fit-row .icon-wrap {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.fit-row .icon-wrap.lift  { background: var(--lift-dim); }
+.fit-row .icon-wrap.run   { background: var(--run-dim); }
+.fit-row .icon-wrap.sport { background: var(--sport-dim); }
+.fit-row .meta { min-width: 0; }
+.fit-row .meta .name { font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fit-row .meta .sub  { font-size: 11.5px; color: var(--ink-4); margin-top: 2px; }
+.fit-row .val { font-family: var(--mono); font-size: 13px; color: var(--ink-3); text-align: right; white-space: nowrap; }
+
+/* ===== PR badge ===== */
+.pr-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: color-mix(in oklch, var(--lift) 20%, transparent); color: var(--lift); border-radius: 4px; padding: 2px 6px; }
+
+/* ===== Progress bars ===== */
+.fit-bar { height: 6px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; }
+.fit-bar .fill { height: 100%; border-radius: 99px; transition: width 400ms cubic-bezier(.2,.7,.2,1); }
+
+/* ===== Horizontal bar (muscle group) ===== */
+.fit-hbar-row { display: grid; grid-template-columns: 100px 1fr 60px; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12.5px; }
+.fit-hbar { height: 8px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; }
+.fit-hbar .fill { height: 100%; background: var(--lift); border-radius: 99px; }
+
+/* ===== Form ===== */
+.fit-input { width: 100%; background: var(--bg-inset); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 13.5px; color: var(--ink); outline: none; }
+.fit-input:focus { border-color: var(--accent); }
+.fit-select { width: 100%; background: var(--bg-inset); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 13.5px; color: var(--ink); cursor: pointer; outline: none; }
+.fit-select:focus { border-color: var(--accent); }
+.fit-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); display: block; margin-bottom: 6px; }
+.fit-field { margin-bottom: 16px; }
+
+/* ===== Range selector ===== */
+.fit-range { display: inline-flex; border: 1px solid var(--line-soft); border-radius: 999px; padding: 3px; gap: 2px; font-family: var(--mono); font-size: 11px; }
+.fit-range button { padding: 4px 10px; border-radius: 999px; color: var(--ink-4); }
+.fit-range button.active { background: var(--bg-elev-2); color: var(--ink); }
+
+/* ===== Chart frame ===== */
+.fit-chart-frame { position: relative; width: 100%; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--bg-elev); overflow: hidden; }
+.fit-tip {
+  position: absolute; background: var(--bg-inset); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-family: var(--mono); font-size: 11px; color: var(--ink-2);
+  pointer-events: none; white-space: nowrap; transform: translate(-50%, -120%);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 10;
+}
+.fit-tip .v { color: var(--ink); font-size: 13px; }
+.fit-tip .l { color: var(--ink-4); margin-top: 2px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ===== Modal / Overlay ===== */
+.fit-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 60; }
+.fit-modal { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.5); max-height: calc(100vh - 60px); overflow-y: auto; width: 480px; }
+.fit-modal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.fit-modal-h .title { font-size: 16px; font-weight: 600; color: var(--ink); }
+
+/* ===== Tabs ===== */
+.fit-tabs { display: flex; border-bottom: 1px solid var(--line-soft); margin-bottom: 20px; gap: 0; }
+.fit-tabs button { padding: 8px 16px; font-size: 13px; color: var(--ink-4); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.fit-tabs button.active { color: var(--ink); border-bottom-color: var(--accent); }
+.fit-tabs button:hover:not(.active) { color: var(--ink-2); }
+
+/* ===== Set row (log modal) ===== */
+.set-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 8px; }
+.set-row .set-num { font-size: 10px; color: var(--ink-5); text-align: center; }
+
+/* ===== Empty ===== */
+.fit-empty { border: 1px dashed var(--line); padding: 32px 18px; text-align: center; border-radius: 10px; color: var(--ink-4); font-size: 13px; }
+.fit-empty strong { display: block; color: var(--ink-3); margin-bottom: 6px; font-size: 14px; }
+
+/* ===== Streak ===== */
+.fit-streak { display: flex; gap: 3px; flex-wrap: wrap; }
+.fit-streak .day {
+  width: 12px; height: 12px; border-radius: 3px;
+  background: var(--bg-elev-2);
+}
+.fit-streak .day.lift  { background: var(--lift); }
+.fit-streak .day.run   { background: var(--run); }
+.fit-streak .day.sport { background: var(--sport); }
+.fit-streak .day.mixed { background: var(--accent); }
+.fit-streak .day.rest  { background: var(--bg-elev-2); }
+
+/* ===== 12-col grid ===== */
+.fit-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+.col-12 { grid-column: span 12; }
+.col-8  { grid-column: span 8; }
+.col-7  { grid-column: span 7; }
+.col-6  { grid-column: span 6; }
+.col-5  { grid-column: span 5; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: var(--bg); }
+
+/* ===== Donut ===== */
+.fit-donut-wrap   { position: relative; display: flex; align-items: center; justify-content: center; }
+.fit-donut-center { position: absolute; text-align: center; }
+.fit-donut-center .l { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-4); }
+.fit-donut-center .v { font-size: 22px; font-weight: 600; margin-top: 4px; line-height: 1; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .fit-app { grid-template-columns: 64px 1fr; }
+  .fit-main { padding: 22px 24px 60px; }
+  .fit-side-label, .fit-brand-text, .fit-group-label, .fit-foot { display: none !important; }
+  .fit-side { padding: 18px 8px; align-items: center; }
+  .fit-side-nav a { justify-content: center; }
+}
